@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Alexis Command Center</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="user-profile">
+      <img id="profilePicSidebar" src="default.png" alt="Profile Picture">
+      <h3 id="welcomeMsg">Welcome</h3>
+    </div>
+   <!-- Sidebar Menu -->
+<ul>
+  <li class="active">Dashboard</li>
+  <li>Inventory</li>
+  <li>Sales</li>
+  <li>Profile</li>
+</ul>
+  </aside>
+
+  <!-- Sections Container -->
+  <div class="sections-container">
+
+    <!-- Dashboard Section -->
+    <main class="main section" id="dashboardSection">
+      <header>
+        <h1 id="dashboardWelcome">Welcome!</h1>
+        <p>Alexis Business Operating System</p>
+        <button id="logoutBtn" class="logout-btn">Logout</button>
+      </header>
+
+      <section class="cards">
+        <div class="card">
+          <h3>💰 Today’s Sales</h3>
+          <p id="todaySales">Ksh 0</p>
+        </div>
+        <div class="card">
+          <h3>📦 Total Stock</h3>
+          <p id="totalStock">0</p>
+        </div>
+        <div class="card">
+          <h3>📈 Total Profit</h3>
+          <p id="totalProfit">Ksh 0</p>
+        </div>
+        <div class="card">
+          <h3>⚠️ Low Stock</h3>
+          <p id="lowStock">0 Items</p>
+        </div>
+      </section>
+
+      <section class="analytics-section">
+        <label for="chartCategory">Filter by Category:</label>
+        <select id="chartCategory">
+          <option value="All">All</option>
+          <option value="Eggs">Eggs</option>
+          <option value="Drinks">Drinks</option>
+          <option value="Sausages">Sausages</option>
+        </select>
+
+        <h2>📊 Monthly Profit Analytics</h2>
+        <canvas id="profitChart"></canvas>
+      </section>
+    </main>
+
+    <!-- Inventory Section -->
+    <main class="main section" id="inventorySection" style="display:none">
+      <h2>Inventory</h2>
+
+      <section class="form-section">
+        <form id="productForm">
+          <input type="text" id="name" placeholder="Product Name" required>
+          <select id="category" required>
+            <option value="">Select Category</option>
+            <option value="Eggs">Eggs</option>
+            <option value="Drinks">Drinks</option>
+            <option value="Sausages">Sausages</option>
+          </select>
+          <input type="number" id="buyPrice" placeholder="Buying Price" required>
+          <input type="number" id="sellPrice" placeholder="Selling Price" required>
+          <input type="number" id="quantity" placeholder="Quantity" required>
+          <button type="submit">Add/Update Product</button>
+        </form>
+      </section>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Category</th>
+            <th>Buy</th>
+            <th>Sell</th>
+            <th>Qty</th>
+            <th id="profitHeader">Profit/Item</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="productList"></tbody>
+      </table>
+    </main>
+
+    <h2>Sales History</h2>
+<button onclick="clearAllSales()" style="background: crimson; color: white; padding:8px 12px; border:none; border-radius:6px; cursor:pointer; margin-bottom:10px;">
+  Clear All Sales
+</button>
+
+    <!-- Sales Section -->
+    <main class="main section" id="salesSection" style="display:none">
+      <h2>Record Sale</h2>
+
+      <form id="salesForm">
+        <select id="productSelect" required></select>
+        <input type="number" id="saleQty" placeholder="Quantity Sold" required>
+        <button type="submit">Record Sale</button>
+      </form>
+
+      <h2>Sales History</h2>
+
+      <table>
+        <thead>
+  <tr id="salesHeaderRow"></tr>
+</thead>
+        <tbody id="salesList"></tbody>
+        
+      </table>
+
+      <select id="salesFilter">
+  <option value="all">All</option>
+  <option value="today">Today</option>
+  <option value="week">This Week</option>
+  <option value="month">This Month</option>
+</select>
+    </main>
+
+    <!-- Profile Section -->
+    <main class="main section" id="profileSection" style="display:none">
+      <h2>My Profile</h2>
+      <form id="profileForm">
+        <input type="text" id="profileName" placeholder="Your Name" required>
+        <input type="file" id="profilePicInput" accept="image/*">
+        <button type="submit">Update Profile</button>
+      </form>
+      <div class="profile-preview">
+        <img id="profilePicPreview" src="default.png" alt="Profile Picture Preview">
+        <p id="profileNameDisplay">Your Name</p>
+      </div>
+    </main>
+
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="script.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</body>
+</html>

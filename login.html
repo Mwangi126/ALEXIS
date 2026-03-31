@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Alexis Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="login-container">
+    <h1>Alexis Login</h1>
+
+    <!-- Login Form -->
+    <form id="loginForm">
+      <input type="text" id="username" placeholder="Username" required>
+      <input type="password" id="password" placeholder="Password" required>
+      <button type="submit">Login</button>
+    </form>
+    <p id="loginError" class="error"></p>
+
+    <hr style="margin:20px 0; border: 0.5px solid rgba(255,255,255,0.2)">
+
+    <!-- Registration Form (Staff) -->
+    <form id="registerForm">
+      <h2>Staff Registration</h2>
+      <input type="text" id="regUsername" placeholder="New Username" required>
+      <input type="password" id="regPassword" placeholder="New Password" required>
+      <button type="submit">Register</button>
+    </form>
+    <p id="registerError" class="error"></p>
+    <p id="registerSuccess" style="color: lightgreen; margin-top:5px;"></p>
+  </div>
+
+  <script src="login.js"></script>
+</body>
+</html>
